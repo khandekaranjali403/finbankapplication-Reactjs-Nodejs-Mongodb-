@@ -45,6 +45,18 @@ Requirements: Node.js 20+, npm, and a MongoDB instance.
 
 Vite proxies `/api` requests to `http://localhost:4000`. The API health check is at `http://localhost:4000/api/health`.
 
+## Deploy to Vercel
+
+Import the repository into Vercel and use the root `vercel.json` service configuration. In Vercel Project Settings → Environment Variables, configure:
+
+- `MONGODB_URI` — your MongoDB Atlas connection string; keep credentials in Vercel, not in source control.
+- `MONGODB_DB` — the database name (for this deployment, `employeesystem`).
+- `JWT_SECRET` — a newly generated random secret with at least 32 characters.
+- `CLIENT_URL` — the deployed frontend origin.
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `MAIL_FROM` — optional, required for password-reset email.
+
+The API selects the database from `MONGODB_DB` and stores application records in the `anjali-finabank` collection. Configure Atlas Network Access for the Vercel deployment. Redeploy after setting or changing environment variables.
+
 ## Authentication API
 
 - `POST /api/auth/signup` — create an account

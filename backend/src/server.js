@@ -42,7 +42,10 @@ app.use((error, request, response, next) => {
 })
 
 const port = Number(process.env.PORT || 4000)
-await mongoose.connect(process.env.MONGODB_URI, { dbName: 'finabank', autoIndex: false })
+await mongoose.connect(process.env.MONGODB_URI, {
+  dbName: process.env.MONGODB_DB || 'finabank',
+  autoIndex: false,
+})
 await ensureSharedCollectionIndexes()
 const migratedUsers = await migrateLegacyUsers()
 if (migratedUsers > 0) console.log(`Migrated ${migratedUsers} user account(s) to anjali-finabank.`)
