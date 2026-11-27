@@ -15,9 +15,11 @@ dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)) })
 const requiredEnvironment = ['MONGODB_URI', 'JWT_SECRET']
 const missingEnvironment = requiredEnvironment.filter((key) => !process.env[key])
 if (missingEnvironment.length) {
+  const setupInstructions = process.env.VERCEL
+    ? 'Add them in Vercel Project Settings → Environment Variables for the deployment environment, then redeploy.'
+    : 'Copy backend/.env.example to backend/.env and set the required values.'
   throw new Error(
-    `Missing required environment variables: ${missingEnvironment.join(', ')}. ` +
-    'Copy backend/.env.example to backend/.env and set the required values.',
+    `Missing required environment variables: ${missingEnvironment.join(', ')}. ${setupInstructions}`,
   )
 }
 if (process.env.JWT_SECRET.startsWith('replace-this-') || process.env.JWT_SECRET.length < 32) {

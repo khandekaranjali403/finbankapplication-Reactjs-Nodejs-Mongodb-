@@ -57,6 +57,8 @@ Import the repository into Vercel and use the root `vercel.json` service configu
 
 The API selects the database from `MONGODB_DB` and stores application records in the `anjali-finabank` collection. Configure Atlas Network Access for the Vercel deployment. Redeploy after setting or changing environment variables.
 
+Vercel does not load `backend/.env.example`. Add `MONGODB_URI` and `JWT_SECRET` to each Vercel environment you deploy (Production, Preview, and/or Development) before deploying.
+
 ## Authentication API
 
 - `POST /api/auth/signup` — create an account
