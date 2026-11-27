@@ -1,0 +1,51 @@
+import dotenv from 'dotenv'
+import { fileURLToPath } from 'node:url'
+import cors from 'cors'
+import express from 'express'
+import helmet from 'helmet'
+import mongoose from 'mongoose'
+import authRouter from './routes/auth.js'
+import accountRouter from './routes/account.js'
+import recordsRouter from './routes/records.js'
+import { migrateLegacyUsers } from './services/migrateLegacyUsers.js'
+import { ensureSharedCollectionIndexes } from './services/ensureCollectionIndexes.js'
+
+dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)) })
+
+const requiredEnvironment = ['MONGODB_URI', 'JWT_SECRET']
+const missingEnvironment = requiredEnvironment.filter((key) => !process.env[key])
+if (missingEnvironment.length) {
+  throw new Error(
+    `Missing required environment variables: ${missingEnvironment.join(', ')}. ` +
+    'Copy backend/.env.example to backend/.env and set the required values.',
+  )
+}
+if (process.env.JWT_SECRET.startsWith('replace-this-') || process.env.JWT_SECRET.length < 32) {
+  throw new Error('JWT_SECRET must be at least 32 characters long.')
+}
+
+const app = express()
+app.disable('x-powered-by')
+app.use(helmet())
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }))
+app.use(express.json({ limit: '10kb' }))
+
+app.get('/api/health', (_request, response) => response.json({ status: 'ok' }))
+app.use('/api/auth', authRouter)
+app.use('/api', accountRouter)
+app.use('/api', recordsRouter)
+app.use((request, response) => response.status(404).json({ message: 'API endpoint not found.' }))
+app.use((error, request, response, next) => {
+  console.error(`API request failed for ${request.method} ${request.path}:`, error.message)
+  if (response.headersSent) return next(error)
+  return response.status(500).json({ message: 'An unexpected server error occurred.' })
+})
+
+const port = Number(process.env.PORT || 4000)
+await mongoose.connect(process.env.MONGODB_URI, { dbName: 'finabank', autoIndex: false })
+await ensureSharedCollectionIndexes()
+const migratedUsers = await migrateLegacyUsers()
+if (migratedUsers > 0) console.log(`Migrated ${migratedUsers} user account(s) to anjali-finabank.`)
+app.listen(port, () => {
+  console.log(`Finabank API listening on port ${port}`)
+})

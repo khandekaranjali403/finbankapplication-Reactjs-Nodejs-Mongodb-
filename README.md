@@ -1,0 +1,64 @@
+# Finabank
+
+Finabank is a React + Vite frontend with an Express API and MongoDB-backed account features.
+
+## Project layout
+
+- `src/` — React UI and components
+- `src/api/` — frontend API client
+- `backend/src/routes/` — Express API routes
+- `backend/src/models/` — Mongoose models
+- `backend/src/middleware/` — API middleware
+- `backend/src/services/` — backend services such as reset email delivery
+
+## MongoDB
+
+The API connects to the `finabank` database and stores users, beneficiary entries, loan applications, bank accounts, card applications, and account settings in the shared `anjali-finabank` collection. The `MONGODB_URI` connection string is configured in `backend/.env`; the database name is explicitly set by the API. On startup, existing user records in the previous `users` collection are copied into the shared collection without deleting the originals.
+
+## Run locally
+
+Requirements: Node.js 20+, npm, and a MongoDB instance.
+
+1. Install frontend dependencies from the project root:
+
+   ```sh
+   npm install
+   ```
+
+2. Install API dependencies:
+
+   ```sh
+   npm install --prefix backend
+   ```
+
+3. Copy `backend/.env.example` to `backend/.env` (PowerShell: `Copy-Item backend\.env.example backend\.env`). Replace `JWT_SECRET` with a random value of at least 32 characters. Set `MONGODB_URI` to your MongoDB connection string. To enable password reset emails, configure the SMTP variables too.
+
+4. Start MongoDB, then run the frontend and API in separate terminals:
+
+   ```sh
+   npm run dev
+   ```
+
+   ```sh
+   npm run dev:api
+   ```
+
+Vite proxies `/api` requests to `http://localhost:4000`. The API health check is at `http://localhost:4000/api/health`.
+
+## Authentication API
+
+- `POST /api/auth/signup` — create an account
+- `POST /api/auth/login` — authenticate
+- `GET /api/auth/me` — validate the current bearer token
+- `POST /api/auth/forgot-password` — email a one-time reset link
+- `POST /api/auth/reset-password` — set a password using a reset token
+- `GET/PATCH /api/profile` — view and update personal details
+- `GET/PATCH /api/settings` — read and save the light/dark theme
+- `GET/POST /api/beneficiaries` — list and add beneficiaries
+- `PATCH/DELETE /api/beneficiaries/:id` — update and remove a beneficiary
+- `GET/POST /api/loans` — list applications and submit personal, home, or car loan requests
+- `GET/POST /api/accounts` — list and create demo current/savings accounts with API-generated account numbers
+- `PATCH/DELETE /api/accounts/:id` — update an account type/nickname or close an account
+- `GET/POST /api/cards` — list and submit demo credit card applications
+
+The dashboard's balances and transactions are sample figures. These records do not open real bank accounts, issue cards, initiate transfers, provide credit decisions, or represent financial offers. Beneficiary account and routing numbers are not collected.
