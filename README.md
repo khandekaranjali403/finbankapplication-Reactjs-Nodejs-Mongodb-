@@ -4,8 +4,9 @@ Finabank is a React + Vite frontend with an Express API and MongoDB-backed accou
 
 ## Project layout
 
-- `src/` — React UI and components
-- `src/api/` — frontend API client
+- `frontend/` — React UI and Vite configuration
+- `frontend/src/` — React components and frontend API clients
+- `backend/` — Express API and MongoDB integration
 - `backend/src/routes/` — Express API routes
 - `backend/src/models/` — Mongoose models
 - `backend/src/middleware/` — API middleware
@@ -19,28 +20,22 @@ The API connects to the `finabank` database and stores users, beneficiary entrie
 
 Requirements: Node.js 20+, npm, and a MongoDB instance.
 
-1. Install frontend dependencies from the project root:
+1. Install both applications from the project root:
 
    ```sh
-   npm install
+   npm run install:all
    ```
 
-2. Install API dependencies:
+2. Copy `backend/.env.example` to `backend/.env` (PowerShell: `Copy-Item backend\.env.example backend\.env`). Replace `JWT_SECRET` with a random value of at least 32 characters. Set `MONGODB_URI` to your MongoDB connection string. To enable password reset emails, configure the SMTP variables too.
 
-   ```sh
-   npm install --prefix backend
-   ```
-
-3. Copy `backend/.env.example` to `backend/.env` (PowerShell: `Copy-Item backend\.env.example backend\.env`). Replace `JWT_SECRET` with a random value of at least 32 characters. Set `MONGODB_URI` to your MongoDB connection string. To enable password reset emails, configure the SMTP variables too.
-
-4. Start MongoDB, then run the frontend and API in separate terminals:
+3. Start MongoDB, then run the frontend and API in separate terminals:
 
    ```sh
    npm run dev
    ```
 
    ```sh
-   npm run dev:api
+   npm run dev:backend
    ```
 
 Vite proxies `/api` requests to `http://localhost:4000`. The API health check is at `http://localhost:4000/api/health`.
