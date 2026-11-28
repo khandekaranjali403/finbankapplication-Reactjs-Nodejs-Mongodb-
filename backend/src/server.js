@@ -32,6 +32,28 @@ app.use(helmet())
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }))
 app.use(express.json({ limit: '10kb' }))
 
+let databaseReady
+function connectDatabase() {
+  databaseReady ??= (async () => {
+    await mongoose.connect(process.env.MONGODB_URI, {
+      dbName: process.env.MONGODB_DB || 'finabank',
+      autoIndex: false,
+    })
+    await ensureSharedCollectionIndexes()
+    const migratedUsers = await migrateLegacyUsers()
+    if (migratedUsers > 0) console.log(`Migrated ${migratedUsers} user account(s) to anjali-finabank.`)
+  })().catch((error) => {
+    databaseReady = undefined
+    throw error
+  })
+  return databaseReady
+}
+
+if (process.env.VERCEL) {
+  // Serverless functions cannot listen on a port; connect on first request instead.
+  app.use((_request, _response, next) => connectDatabase().then(() => next(), next))
+}
+
 app.get('/api/health', (_request, response) => response.json({ status: 'ok' }))
 app.use('/api/auth', authRouter)
 app.use('/api', accountRouter)
@@ -43,14 +65,12 @@ app.use((error, request, response, next) => {
   return response.status(500).json({ message: 'An unexpected server error occurred.' })
 })
 
-const port = Number(process.env.PORT || 4000)
-await mongoose.connect(process.env.MONGODB_URI, {
-  dbName: process.env.MONGODB_DB || 'finabank',
-  autoIndex: false,
-})
-await ensureSharedCollectionIndexes()
-const migratedUsers = await migrateLegacyUsers()
-if (migratedUsers > 0) console.log(`Migrated ${migratedUsers} user account(s) to anjali-finabank.`)
-app.listen(port, () => {
-  console.log(`Finabank API listening on port ${port}`)
-})
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT || 4000)
+  await connectDatabase()
+  app.listen(port, () => {
+    console.log(`Finabank API listening on port ${port}`)
+  })
+}
+
+export default app
