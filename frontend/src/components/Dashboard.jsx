@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { updateSettings } from '../api/banking.js'
+import Pay from './Pay.jsx'
 import Beneficiaries from './Beneficiaries.jsx'
 import Accounts from './Accounts.jsx'
 import CreditCards from './CreditCards.jsx'
 import Loans from './Loans.jsx'
 import ProfileSettings from './ProfileSettings.jsx'
 import OverviewSummary from './OverviewSummary.jsx'
+import MobileHome, { MobileNav } from './MobileHome.jsx'
 
 const transactions = [
   { name: 'Whole Foods Market', category: 'Groceries · Today, 10:42 AM', amount: '-$84.26', icon: 'W', tone: 'green' },
@@ -32,7 +34,7 @@ function Icon({ name }) {
 }
 
 function Sidebar({ active, onNavigate, onSignOut, user }) {
-  const links = [['Overview', 'grid'], ['Accounts', 'card'], ['Beneficiaries', 'people'], ['Cards', 'loan'], ['Loans', 'loan']]
+  const links = [['Overview', 'grid'], ['Accounts', 'card'], ['Pay', 'people'], ['Beneficiaries', 'people'], ['Cards', 'loan'], ['Loans', 'loan']]
   return (
     <aside className="dashboard-sidebar">
       <a className="brand dashboard-brand" href="#" aria-label="Finabank home">
@@ -174,6 +176,11 @@ export default function Dashboard({ user, onSignOut, onUserUpdate }) {
     onUserUpdate({ ...user, ...profile })
   }
 
+  const handleBalanceChange = useCallback(
+    (balance) => onUserUpdate((previous) => ({ ...previous, balance })),
+    [onUserUpdate],
+  )
+
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase()
 
   return (
@@ -185,13 +192,17 @@ export default function Dashboard({ user, onSignOut, onUserUpdate }) {
           <div className="topbar-actions"><label className="search-box"><Icon name="search" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search anything..." aria-label="Search dashboard" /></label><button className="notification-button" aria-label="Notifications"><Icon name="bell" /><i /></button><span className="topbar-avatar" title={user.email}>{initials}</span></div>
         </header>
         <div className="dashboard-content">
-          <div className="welcome-row"><div><span className="welcome-date">{today}</span><h1>{heading}<span className="wave">✦</span></h1><p>Here’s what’s happening with your money today.</p></div>{active === 'Overview' && <button className="date-button">◷ <span>Last 7 days</span>⌄</button>}</div>
+          <div className={`welcome-row${active === 'Overview' ? ' desktop-only' : ''}`}><div><span className="welcome-date">{today}</span><h1>{heading}<span className="wave">✦</span></h1><p>Here’s what’s happening with your money today.</p></div>{active === 'Overview' && <button className="date-button">◷ <span>Last 7 days</span>⌄</button>}</div>
           {active === 'Overview' && <>
-            {search && <p className="search-feedback">Showing your account overview for “{search}”</p>}
-            <OverviewSummary />
-            <div className="overview-grid"><BalanceCard /><QuickStats /></div>
-            <div className="lower-grid"><SpendingCard /><Transactions /></div>
+            <MobileHome user={user} transactions={transactions} onNavigate={setActive} />
+            <div className="desktop-only">
+              {search && <p className="search-feedback">Showing your account overview for “{search}”</p>}
+              <OverviewSummary />
+              <div className="overview-grid"><BalanceCard /><QuickStats /></div>
+              <div className="lower-grid"><SpendingCard /><Transactions /></div>
+            </div>
           </>}
+          {active === 'Pay' && <Pay onBalanceChange={handleBalanceChange} />}
           {active === 'Beneficiaries' && <Beneficiaries />}
           {active === 'Accounts' && <Accounts />}
           {active === 'Cards' && <CreditCards />}
@@ -202,6 +213,7 @@ export default function Dashboard({ user, onSignOut, onUserUpdate }) {
           <footer className="dashboard-footer"><span>© 2026 Finabank Financial, Inc.</span><span><a href="#help">Help center</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></span></footer>
         </div>
       </main>
+      <MobileNav active={active} onNavigate={setActive} onSignOut={onSignOut} />
     </div>
   )
 }

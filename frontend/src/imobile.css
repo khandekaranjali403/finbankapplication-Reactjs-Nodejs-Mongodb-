@@ -1,0 +1,70 @@
+/* iMobile-inspired theme: phone-width app on every screen size, orange and maroon palette. */
+:root { --im-orange: #f37021; --im-maroon: #a8232f; --im-tint: #fdeee3; }
+
+body { background: #f6f3f0; }
+.dashboard-layout { position: relative; max-width: none; min-height: 100vh; margin: 0; background: #f6f3f0; }
+.dashboard-content { padding-top: 0 !important; }
+.m-home { max-width: none; }
+@media (min-width: 900px) {
+  .dashboard-content { padding-left: 40px !important; padding-right: 40px !important; }
+  .m-header, .dashboard-content > .welcome-row:not(.desktop-only) { margin-left: -40px !important; margin-right: -40px !important; padding-left: 40px !important; padding-right: 40px !important; }
+  .m-home { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr); gap: 0 28px; align-items: start; }
+  .m-home > .m-header { grid-column: 1 / -1; }
+  .m-home > section[aria-label="Quick actions"] { grid-column: 1 / -1; }
+  .m-products { grid-template-columns: 1fr; }
+  .m-actions { grid-template-columns: repeat(8, 1fr); }
+  .m-offer { flex-basis: 32%; }
+  .pay-page { grid-template-columns: 1fr 1fr; align-items: start; }
+  .pay-me { grid-column: 1 / -1; }
+}
+.dashboard-content > .welcome-row:not(.desktop-only) { margin: 0 -16px 14px; padding: 18px 16px; color: #fff; background: linear-gradient(90deg, var(--im-maroon), #c8382a); }
+.dashboard-content > .welcome-row:not(.desktop-only) h1, .dashboard-content > .welcome-row:not(.desktop-only) p, .dashboard-content > .welcome-row:not(.desktop-only) .welcome-date { color: #fff; }
+.dashboard-content > .welcome-row:not(.desktop-only) p, .dashboard-content > .welcome-row:not(.desktop-only) .welcome-date { opacity: .85; font-size: 12px; }
+
+.m-header { margin: 0 -16px 18px; padding: 16px; background: linear-gradient(90deg, var(--im-maroon), #c8382a); }
+.m-avatar { background: var(--im-orange); }
+.m-greeting small { color: rgba(255, 255, 255, .8); }
+.m-greeting strong { color: #fff; }
+.m-bell { border-color: rgba(255, 255, 255, .4); color: #fff; background: rgba(255, 255, 255, .16); }
+.m-bell-dot { background: #ffd24d; }
+.m-notifications { top: 64px; right: 12px; left: 12px; color: #263a3c; }
+
+.m-account-card { background: linear-gradient(135deg, #8f1d2c 0%, var(--im-maroon) 45%, var(--im-orange) 130%); box-shadow: 0 12px 28px rgba(168, 35, 47, .3); }
+.m-link { color: var(--im-orange); }
+.m-action-icon { color: var(--im-orange); background: var(--im-tint); }
+.m-in { color: #1f8a4c; }
+.offer-teal { background: linear-gradient(135deg, #8f1d2c, #c8382a); }
+
+.m-tabbar { max-width: none; }
+.m-tab.active { color: var(--im-orange); }
+.m-tab.primary > span { background: var(--im-orange); box-shadow: 0 6px 14px rgba(243, 112, 33, .4); }
+.m-sheet { max-width: 520px; margin: 0 auto; }
+.m-sheet-backdrop { justify-content: center; }
+
+.mp-screen {
+  position: relative; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(243, 112, 33, .55) 0%, transparent 60%),
+    radial-gradient(55% 45% at 90% 20%, rgba(168, 35, 47, .7) 0%, transparent 60%),
+    radial-gradient(70% 60% at 50% 110%, rgba(255, 170, 90, .35) 0%, transparent 60%),
+    linear-gradient(160deg, #1a0b14 0%, #3a1020 55%, #1a0b14 100%);
+  background-size: 140% 140%; animation: mp-drift 14s ease-in-out infinite alternate;
+}
+.mp-screen::before, .mp-screen::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); opacity: .5; }
+.mp-screen::before { width: 340px; height: 340px; top: -90px; right: -80px; background: #f37021; }
+.mp-screen::after { width: 300px; height: 300px; bottom: -100px; left: -80px; background: #a8232f; }
+.mp-screen .mp-card { background: rgba(255, 255, 255, .94); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .5); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+@keyframes mp-drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .mp-screen { animation: none; } }
+.mp-logo, .mp-primary { background: var(--im-orange); }
+.mp-secondary { color: var(--im-maroon); background: var(--im-tint); }
+.mp-link { color: var(--im-maroon); }
+.mp-card input:focus { outline-color: var(--im-orange); }
+.mp-info { color: #6b2a10; background: var(--im-tint); }
+.mp-back { color: var(--im-maroon); }
+
+.pay-me { background: linear-gradient(135deg, #8f1d2c, var(--im-maroon) 55%, var(--im-orange) 140%); }
+.pay-page { max-width: none; }
+.primary-button { background: var(--im-orange); }
+
+html[data-theme="dark"] .dashboard-layout { background: #161c1b; }

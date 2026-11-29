@@ -12,6 +12,20 @@ Finabank is a React + Vite frontend with an Express API and MongoDB-backed accou
 - `backend/src/middleware/` — API middleware
 - `backend/src/services/` — backend services such as reset email delivery
 
+## Mobile banking login (simulated)
+
+Launch → mobile number + OTP → linked accounts → MPIN (and optional biometrics) → dashboard → sign out.
+
+- New customers verify their mobile number, create a profile and a 6-digit MPIN, and get a savings account with demo funds.
+- Returning customers sign in with their MPIN (or biometrics). A new device requires an OTP; 5 wrong MPINs lock the account for 15 minutes; "Forgot MPIN?" resets it via OTP; sessions end after 5 minutes of inactivity.
+- SMS is simulated: the OTP is shown on screen. Set `OTP_DEMO_MODE=false` on the backend to stop returning it (you must then add a real SMS provider).
+- Biometric login uses the device's platform authenticator (WebAuthn prompt) to unlock a server-issued secret stored on the device; it is a demo, not a bank-grade implementation.
+- Email and password login remains available via "Use email & password instead".
+
+## Mobile experience
+
+On screens up to 780px wide the dashboard switches to an iMobile-style layout: a bottom tab bar (Home, Accounts, Transfer, Cards, More), a tap-to-reveal balance card, a quick-actions grid, an offers carousel, and recent transactions. The desktop sidebar layout is unchanged. Balances and transactions are sample data; "Pay bills" and "Recharge" are placeholders. Mobile code lives in `frontend/src/components/MobileHome.jsx` and `frontend/src/mobile.css`.
+
 ## MongoDB
 
 The API connects to the `finabank` database and stores users, beneficiary entries, loan applications, bank accounts, card applications, and account settings in the shared `anjali-finabank` collection. The `MONGODB_URI` connection string is configured in `backend/.env`; the database name is explicitly set by the API. On startup, existing user records in the previous `users` collection are copied into the shared collection without deleting the originals.

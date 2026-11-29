@@ -91,7 +91,7 @@ router.post('/login', authLimiter, async (request, response, next) => {
 
 router.get('/me', requireAuth, async (request, response, next) => {
   try {
-    const user = await User.findById(request.userId).select('name email phone address theme')
+    const user = await User.findById(request.userId).select('name email phone address theme mobile balance primaryAccountNo')
     if (!user) return response.status(401).json({ message: 'Your account is no longer available.' })
     return response.json({
       id: user.id,
@@ -100,6 +100,9 @@ router.get('/me', requireAuth, async (request, response, next) => {
       phone: user.phone,
       address: user.address,
       theme: user.theme,
+      mobile: user.mobile,
+      balance: user.balance,
+      accountNumber: user.primaryAccountNo,
     })
   } catch (error) {
     return next(error)

@@ -45,6 +45,27 @@ const userSchema = new mongoose.Schema(
       type: Date,
       select: false,
     },
+    upiId: {
+      type: String,
+      lowercase: true,
+      trim: true,
+      maxlength: 60,
+    },
+    // Demo funds in cents; Finabank does not hold or move real money.
+    balance: {
+      type: Number,
+      min: 0,
+      default: 500000,
+    },
+    pinHash: { type: String, select: false },
+    pinFailedAttempts: { type: Number, default: 0, select: false },
+    pinLockedUntil: { type: Date, select: false },
+    mobile: { type: String, trim: true, maxlength: 10 },
+    status: { type: String, enum: ['active', 'blocked'], default: 'active' },
+    primaryAccountNo: { type: String, trim: true, maxlength: 16 },
+    // SHA-256 hashes of device IDs that completed OTP verification.
+    trustedDevices: { type: [String], default: [], select: false },
+    biometricSecretHash: { type: String, select: false },
   },
   { timestamps: true, collection: 'anjali-finabank' },
 )

@@ -12,9 +12,17 @@ async function request(path, { method = 'GET', body, token } = {}) {
   })
   const result = await response.json().catch(() => ({}))
   if (!response.ok) {
-    throw new Error(result.message || 'The request could not be completed.')
+    const error = new Error(result.message || 'The request could not be completed.')
+    error.code = result.code
+    throw error
   }
   return result
+}
+
+export { request }
+
+export function storeToken(token) {
+  localStorage.setItem(TOKEN_KEY, token)
 }
 
 function saveSession(session) {

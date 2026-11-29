@@ -5,6 +5,8 @@ import express from 'express'
 import helmet from 'helmet'
 import mongoose from 'mongoose'
 import authRouter from './routes/auth.js'
+import mobileRouter from './routes/mobile.js'
+import upiRouter from './routes/upi.js'
 import accountRouter from './routes/account.js'
 import recordsRouter from './routes/records.js'
 import { migrateLegacyUsers } from './services/migrateLegacyUsers.js'
@@ -56,6 +58,8 @@ if (process.env.VERCEL) {
 
 app.get('/api/health', (_request, response) => response.json({ status: 'ok' }))
 app.use('/api/auth', authRouter)
+app.use('/api/mobile', mobileRouter)
+app.use('/api/upi', upiRouter)
 app.use('/api', accountRouter)
 app.use('/api', recordsRouter)
 app.use((request, response) => response.status(404).json({ message: 'API endpoint not found.' }))

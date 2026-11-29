@@ -1,0 +1,38 @@
+.mp-screen { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: linear-gradient(160deg, #0f6b5c 0%, #0b3d36 100%); }
+.mp-card { width: 100%; max-width: 400px; padding: 28px 24px; border-radius: 24px; background: #fff; color: #14231f; box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
+.mp-card form { display: grid; gap: 14px; }
+.mp-logo { width: 48px; height: 48px; margin-bottom: 12px; display: grid; place-items: center; border-radius: 14px; background: #0f6b5c; color: #fff; font-size: 24px; font-weight: 800; }
+.mp-card h1 { margin: 0 0 4px; font-size: 24px; }
+.mp-sub { margin: 0 0 18px; color: #5a6b66; font-size: 14px; }
+.mp-card label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.mp-card input { width: 100%; box-sizing: border-box; padding: 13px 14px; border: 1px solid #cdd9d6; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; color: inherit; }
+.mp-card input:focus { outline: 2px solid #0f6b5c; border-color: transparent; }
+.mp-code { letter-spacing: 8px; text-align: center; font-size: 20px !important; }
+.mp-primary, .mp-secondary { width: 100%; padding: 14px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+.mp-primary { background: #0f6b5c; color: #fff; }
+.mp-primary:disabled { opacity: .5; cursor: not-allowed; }
+.mp-secondary { background: #e6f2ef; color: #0f6b5c; }
+.mp-link { border: 0; background: none; color: #0f6b5c; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px; }
+.mp-email { display: block; margin: 16px auto 0; }
+.mp-hint { margin: 0; color: #5a6b66; font-size: 12px; }
+.mp-error, .mp-info, .mp-demo { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+.mp-error { background: #fdecea; color: #a12a1f; }
+.mp-info { background: #e6f2ef; color: #0b4f44; }
+.mp-demo { background: #fff6e0; color: #6b4a00; }
+.mp-accounts { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mp-accounts li { display: grid; gap: 2px; padding: 12px; border: 1px solid #e3eae8; border-radius: 12px; font-size: 13px; }
+.pay-page { display: grid; gap: 16px; max-width: 520px; }
+.pay-me, .pay-card { padding: 16px 18px; border: 1px solid #e3eae8; border-radius: 16px; background: #fff; color: #14231f; }
+.pay-me { display: grid; gap: 2px; background: #0f6b5c; color: #fff; border: 0; }
+.pay-me span, .pay-me small { opacity: .8; }
+.pay-card form { display: grid; gap: 12px; }
+.pay-card h2 { margin: 0 0 8px; font-size: 17px; }
+.pay-card label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.pay-card input { padding: 12px; border: 1px solid #cdd9d6; border-radius: 10px; font: inherit; background: #fff; color: inherit; }
+.pay-sub { margin: 0; color: #5a6b66; font-size: 12px; }
+.pay-history { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.pay-history li { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.pay-history span { display: grid; }
+.pay-history small { color: #5a6b66; }
+html[data-theme="dark"] .pay-card { border-color: #2a3835; background: #1d2927; color: #e8f0ee; }
+.mp-back { position: fixed; top: 12px; left: 12px; z-index: 50; padding: 8px 12px; border: 0; border-radius: 999px; background: #fff; color: #0f6b5c; font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); cursor: pointer; }
