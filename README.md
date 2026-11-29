@@ -54,6 +54,21 @@ Requirements: Node.js 20+, npm, and a MongoDB instance.
 
 Vite proxies `/api` requests to `http://localhost:4000`. The API health check is at `http://localhost:4000/api/health`.
 
+### Local password-reset emails
+
+For a demo inbox, install [Mailpit](https://mailpit.axllent.org/docs/install/) and run it locally. Set these values in `backend/.env`, then restart the backend:
+
+```env
+SMTP_HOST=127.0.0.1
+SMTP_PORT=1025
+SMTP_SECURE=false
+SMTP_USER=
+SMTP_PASSWORD=
+MAIL_FROM=Finabank <no-reply@example.com>
+```
+
+Open `http://localhost:8025` to view captured password-reset emails. Mailpit does not send them to real recipients. Mobile demo OTPs appear in the app, not in this inbox. These local addresses do not work for a Vercel deployment.
+
 ## Deploy to Vercel
 
 Import the repository into Vercel and use the root `vercel.json` service configuration. In Vercel Project Settings → Environment Variables, configure:
