@@ -29,6 +29,8 @@ if (process.env.JWT_SECRET.startsWith('replace-this-') || process.env.JWT_SECRET
 }
 
 const app = express()
+// Vercel sits behind one proxy; without this, rate limits would key on the proxy IP.
+app.set('trust proxy', 1)
 app.disable('x-powered-by')
 app.use(helmet())
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }))
