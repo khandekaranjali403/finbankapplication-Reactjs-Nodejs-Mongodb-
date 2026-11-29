@@ -24,6 +24,9 @@ if (missingEnvironment.length) {
     `Missing required environment variables: ${missingEnvironment.join(', ')}. ${setupInstructions}`,
   )
 }
+if (/[<>]/.test(process.env.MONGODB_URI)) {
+  throw new Error('MONGODB_URI still contains placeholder text like <cluster>. Set the real MongoDB Atlas connection string.')
+}
 if (process.env.JWT_SECRET.startsWith('replace-this-') || process.env.JWT_SECRET.length < 32) {
   throw new Error('JWT_SECRET must be at least 32 characters long.')
 }
