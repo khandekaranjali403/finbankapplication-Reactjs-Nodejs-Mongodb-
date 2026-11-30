@@ -84,10 +84,10 @@ router.get('/lookup', async (request, response, next) => {
   try {
     const upiId = String(request.query.upiId || '').trim().toLowerCase()
     if (!UPI_ID_PATTERN.test(upiId)) {
-      return response.status(400).json({ message: 'Enter a valid UPI ID, like 9876543210@finabank.' })
+      return response.status(400).json({ message: 'Enter a valid Finabank UPI ID, like 9876543210@finabank.' })
     }
     const payee = await findPayee(upiId)
-    if (!payee) return response.status(404).json({ message: 'No Finabank account found for this UPI ID.' })
+    if (!payee) return response.status(404).json({ message: 'Recipient not found. Use the mobile number or UPI ID of another registered Finabank user.' })
     return response.json({ name: payee.name, upiId: payee.upiId })
   } catch (error) {
     return next(error)
@@ -112,8 +112,8 @@ router.post('/pay', payLimiter, async (request, response, next) => {
     const upiId = String(payeeUpiId || '').trim().toLowerCase()
     const value = Number(amount)
     if (!UPI_ID_PATTERN.test(upiId)) throw new PaymentError(400, 'Enter a valid UPI ID.')
-    if (!Number.isFinite(value) || value <= 0 || value > MAX_PAYMENT) {
-      throw new PaymentError(400, `Enter an amount between 0.01 and ${MAX_PAYMENT}.`)
+    if (!Number.isFinite(value) || value < 0.01 || value > MAX_PAYMENT || Math.abs(value * 100 - Math.round(value * 100)) > 1e-8) {
+      throw new PaymentError(400, `Enter an amount between 0.01 and ${MAX_PAYMENT}, with at most two decimal places.`)
     }
     const cents = Math.round(value * 100)
     if (typeof note !== 'string' || note.length > 80) throw new PaymentError(400, 'Note must be 80 characters or fewer.')

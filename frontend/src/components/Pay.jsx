@@ -49,8 +49,10 @@ export default function Pay({ onBalanceChange }) {
 
   const findPayee = (event) => {
     event.preventDefault()
+    const entered = upiId.trim().toLowerCase()
+    const recipient = /^[6-9]\d{9}$/.test(entered) ? `${entered}@finabank` : entered
     run(async () => {
-      const found = await lookupUpi(upiId.trim().toLowerCase())
+      const found = await lookupUpi(recipient)
       if (found.upiId === profile?.upiId) throw new Error('You cannot send money to yourself.')
       setPayee(found)
       setStep('amount')
@@ -60,7 +62,9 @@ export default function Pay({ onBalanceChange }) {
   const reviewPayment = (event) => {
     event.preventDefault()
     const value = Number(amount)
-    if (!Number.isFinite(value) || value <= 0) return setError('Enter a valid amount.')
+    if (!/^\d+(?:\.\d{1,2})?$/.test(amount) || !Number.isFinite(value) || value < 0.01 || value > 100000) {
+      return setError('Enter an amount from $0.01 to $100,000, with at most two decimal places.')
+    }
     if (profile && Math.round(value * 100) > profile.balance) return setError('Amount is more than your available balance.')
     setError('')
     setStep('confirm')
@@ -108,9 +112,10 @@ export default function Pay({ onBalanceChange }) {
         {step === 'payee' && (
           <form onSubmit={findPayee}>
             <h2>Send money</h2>
-            <label>Payee UPI ID
-              <input value={upiId} onChange={(e) => setUpiId(e.target.value)} placeholder="9876543210@finabank" autoComplete="off" />
+            <label>Recipient mobile number or Finabank UPI ID
+              <input value={upiId} onChange={(e) => setUpiId(e.target.value)} placeholder="e.g. 9876543210@finabank" autoComplete="off" aria-describedby="payee-help" />
             </label>
+            <p className="pay-sub" id="payee-help">Enter another registered Finabank user's mobile number or UPI ID. The example is not a real recipient.</p>
             <button className="primary-button" disabled={busy || !upiId.trim()}>{busy ? 'Checking…' : 'Verify payee'}</button>
           </form>
         )}
@@ -134,7 +139,7 @@ export default function Pay({ onBalanceChange }) {
           <form onSubmit={confirmPayment}>
             <h2>Confirm payment</h2>
             <p className="pay-sub">{formatMoney(Math.round(Number(amount) * 100))} to {payee.name} ({payee.upiId})</p>
-            <label>Enter your MPIN to authorise
+            <label>Enter your Finabank login MPIN to authorise
               <input type="password" inputMode="numeric" maxLength={6} value={mpin} onChange={(e) => setMpin(e.target.value.replace(/\D/g, ''))} autoComplete="off" autoFocus />
             </label>
             <button className="primary-button" disabled={busy || mpin.length !== 6}>{busy ? 'Processing…' : 'Pay now'}</button>

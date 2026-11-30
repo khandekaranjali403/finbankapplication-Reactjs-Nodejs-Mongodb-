@@ -18,6 +18,10 @@ Launch → mobile number + OTP → linked accounts → MPIN (and optional biomet
 
 - New customers verify their mobile number, create a profile and a 6-digit MPIN, and get a savings account with demo funds.
 - Returning customers sign in with their MPIN (or biometrics). A new device requires an OTP; 5 wrong MPINs lock the account for 15 minutes; "Forgot MPIN?" resets it via OTP; sessions end after 5 minutes of inactivity.
+
+### Demo payments
+
+Register two separate mobile customers on the same Finabank deployment. On Pay, enter the other customer's registered mobile number or Finabank UPI ID, verify the recipient, enter an amount and review it, then confirm with your own Finabank login MPIN. The example UPI ID is only a placeholder. Payments use demo balances and cannot reach real UPI accounts; no real UPI PIN is required.
 - SMS is simulated: the OTP is shown on screen. Set `OTP_DEMO_MODE=false` on the backend to stop returning it (you must then add a real SMS provider).
 - Biometric login uses the device's platform authenticator (WebAuthn prompt) to unlock a server-issued secret stored on the device; it is a demo, not a bank-grade implementation.
 - Email and password login remains available via "Use email & password instead".
